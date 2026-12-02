@@ -1,0 +1,307 @@
+:root {
+    --review-gradient-start: rgba(77, 145, 255, 0.38);
+    --review-gradient-end: #4C8DFF;
+    --review-accent-border: rgba(77, 145, 255, 0.55);
+    --review-accent-shadow: rgba(77, 145, 255, 0.27);
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.45s ease forwards;
+}
+.fade-in-up.delay-1 { animation-delay: 0.08s; }
+.fade-in-up.delay-2 { animation-delay: 0.16s; }
+.fade-in-up.delay-3 { animation-delay: 0.24s; }
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+.page-head .main-title h2 {
+    margin-bottom: 6px;
+}
+
+.reviews-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+.reviews-summary .card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--review-accent-border);
+    background: linear-gradient(160deg, var(--review-gradient-start) 0%, rgba(12, 14, 25, 0.9) 70%);
+    box-shadow: 0 16px 38px var(--review-accent-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.reviews-summary .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(12, 14, 25, 0.55);
+}
+.reviews-summary .metric-label {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.75rem;
+    opacity: 0.72;
+}
+.reviews-summary .metric-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+.reviews-summary .metric-sub {
+    font-size: 0.86rem;
+    opacity: 0.72;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.reviews-summary .metric-icon {
+    position: absolute;
+    right: 18px;
+    top: 18px;
+    font-size: 44px;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+#statusFilterCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    width: 100%;
+    background: var(--card-color);
+    border-radius: 14px;
+    padding: 22px 26px;
+    border: 1px solid rgba(90, 120, 210, 0.18);
+    box-shadow: 0 14px 32px rgba(10, 18, 40, 0.35);
+    transform: translateY(0);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#statusFilterCard.active {
+    transform: translateY(-2px);
+    border-color: var(--review-accent-border);
+    box-shadow: 0 18px 38px rgba(10, 18, 40, 0.45);
+}
+#statusFilterCard label {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+#statusFilterCard p {
+    margin: 0;
+}
+#statusFilterCard select {
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(90, 120, 210, 0.35);
+    background: var(--surface-color);
+    color: var(--text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23A5B4FC'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+#statusFilterCard select:focus {
+    border-color: var(--review-gradient-end);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.32);
+    outline: none;
+    background: rgba(35, 45, 75, 0.92);
+}
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    background: rgba(90, 120, 210, 0.14);
+    color: #9cb7ff;
+    transition: transform 0.2s ease;
+}
+.status-chip .material-icons-outlined {
+    font-size: 16px;
+}
+.status-chip.pending { background: rgba(76, 141, 255, 0.18); color: #7fb3ff; }
+.status-chip.approved { background: rgba(45, 206, 178, 0.18); color: #74f0c7; }
+.status-chip.blocked { background: rgba(244, 114, 182, 0.18); color: #f7a3c5; }
+.status-stack {
+    display: grid;
+    gap: 6px;
+    align-items: flex-start;
+}
+.status-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+}
+.status-meta .material-icons-outlined {
+    font-size: 16px;
+    opacity: 0.7;
+}
+.status-chip:hover { transform: translateY(-1px); }
+
+.reviews-table-container {
+    background: var(--card-color);
+    border-radius: 16px;
+    box-shadow: 0 20px 48px rgba(5, 10, 35, 0.35);
+    border: 1px solid rgba(90, 120, 210, 0.18);
+    overflow: hidden;
+}
+.reviews-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.reviews-table thead {
+    background: rgba(90, 120, 210, 0.22);
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.reviews-table th,
+.reviews-table td {
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.reviews-table tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.reviews-table tbody tr:hover {
+    background: rgba(90, 120, 210, 0.12);
+    transform: translateY(-1px);
+}
+.review-comment {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    opacity: 0.85;
+}
+
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.review-actions form { display: inline-block; }
+.review-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+.review-actions button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.review-actions button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+    filter: brightness(1.05);
+}
+.review-actions button:hover::after {
+    opacity: 1;
+}
+.review-actions .approve { background: linear-gradient(135deg, #2ECC71, #20C997); color: #fff; }
+.review-actions .pending { background: linear-gradient(135deg, #FFC857, #F7971E); color: #fff; }
+.review-actions .block { background: linear-gradient(135deg, #FF6B6B, #F06595); color: #fff; }
+
+.empty-state {
+    padding: 42px 26px;
+    text-align: center;
+    border-radius: 16px;
+    background: rgba(90, 120, 210, 0.08);
+    border: 1px dashed rgba(90, 120, 210, 0.4);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1rem;
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+}
+.empty-state strong {
+    display: block;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+}
+.empty-state .muted {
+    font-size: 0.88rem;
+}
+
+@media (max-width: 1024px) {
+    #statusFilterCard {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 900px) {
+    .reviews-table,
+    .reviews-table thead,
+    .reviews-table tbody,
+    .reviews-table tr,
+    .reviews-table th,
+    .reviews-table td {
+        display: block;
+    }
+    .reviews-table thead {
+        display: none;
+    }
+    .reviews-table tbody tr {
+        margin: 12px 0;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        background: var(--card-color);
+        padding: 16px;
+    }
+    .reviews-table td {
+        padding: 8px 0;
+        border: none;
+    }
+    .reviews-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--primary-color);
+        letter-spacing: 0.5px;
+    }
+    .review-actions {
+        justify-content: flex-start;
+    }
+}
+
